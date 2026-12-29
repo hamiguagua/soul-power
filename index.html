@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1026">
+  <meta name="description" content="在像素里的维多利亚港，重听陶喆 2003 年香港 Soul Power 现场。30 个点播曲目，附歌曲创作背景和像素故事。">
+  <meta property="og:title" content="陶喆 · Soul Power 2003 | 像素放映室">
+  <meta property="og:description" content="选一首歌，回到 2003 年的香港。">
+  <meta property="og:image" content="https://hamiguagua.github.io/soul-power/covers/03.png">
+  <meta property="og:type" content="website">
+  <title>陶喆 · Soul Power 2003 | 像素放映室</title>
+  <link rel="icon" href="tape.svg" type="image/svg+xml">
+  <link rel="preload" href="covers/03.png" as="image">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="songs.js"></script>
+  <script defer src="captions.js"></script>
+  <script defer src="scenery.js"></script>
+  <script defer src="cinema.js"></script>
+</head>
+<body>
+  <a class="skip" href="#player">跳至播放器</a>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="mast wrap">
+    <a href="#03" class="brand" aria-label="Soul Power 2003，回到首页">
+      <img src="tape.svg" width="56" height="44" class="logo" alt="">
+      <span class="wordmark" aria-hidden="true">SOUL POWER</span>
+      <span class="year" aria-hidden="true">2003</span>
+    </a>
+    <span class="concert">陶喆 <b>·</b> 香港现场</span>
+    <nav aria-label="放映室">
+      <button id="notesBtn" class="mastBtn"><i data-i="book"></i>演出手记</button>
+      <button id="savedBtn" class="mastBtn" aria-pressed="false"><i data-i="heart"></i>我的收藏</button>
+    </nav>
+  </header>
+  <main class="wrap columns">
+    <div class="primary">
+      <section class="console" aria-label="MV 播放器" id="player" tabindex="0">
+        <div class="display">
+          <video id="film" playsinline preload="none" poster="covers/03.png" aria-label="飞机场的10:30"></video>
+          <img class="still" id="still" src="covers/03.png" width="480" height="270" alt="" fetchpriority="high">
+          <button id="screenToggle" aria-label="播放 MV"><i data-i="playBig"></i></button>
+          <div class="nowHint" aria-hidden="true"><i data-i="note"></i><span></span></div>
+          <div class="loading" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+          <div id="sub" aria-hidden="true"></div>
+          <div id="problem" hidden role="alert"><strong>这段视频暂时载入不了</strong><p>请检查网络后重试。</p><button id="retry">重新播放</button></div>
+        </div>
+        <div class="controls">
+          <div class="scrub">
+            <div class="rail" aria-hidden="true"><div class="buffer"></div><div class="played"></div><b></b></div>
+            <input id="seek" type="range" step="0.01" min="0" max="327" value="0" aria-label="播放进度">
+            <span id="hoverTime" hidden></span>
+          </div>
+          <div class="controlRow">
+            <button id="prev" aria-label="上一首" title="上一首"><i data-i="prev"></i></button>
+            <button id="toggle" aria-label="播放" title="播放（空格）"><i data-i="play"></i></button>
+            <button id="next" aria-label="下一首" title="下一首"><i data-i="next"></i></button>
+            <span class="timer"><span id="current">00:00</span><em>/</em><span id="duration">05:27</span></span>
+            <div class="spring"></div>
+            <div class="level">
+              <button id="mute" aria-label="静音" title="静音（M）"><i data-i="sound"></i></button>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+            </div>
+            <button id="order" aria-label="顺序播放" title="顺序播放"><i data-i="repeat"></i></button>
+            <button id="cc" aria-label="中文字幕" aria-pressed="true" title="关闭中文字幕（C）"><i data-i="cc"></i></button>
+            <button id="fullscreen" title="全屏（F）" aria-label="全屏"><i data-i="full"></i></button>
+          </div>
+        </div>
+      </section>
+      <div class="details">
+        <div class="titleRow">
+          <div class="identity">
+            <h1 id="title">飞机场的10:30</h1>
+            <span id="edition"></span>
+            <span id="performer"></span>
+          </div>
+          <div class="actions">
+            <button id="fav" aria-label="收藏这首歌" aria-pressed="false" title="收藏这首歌"><i data-i="heart"></i></button>
+            <button id="share" aria-label="分享本曲" title="分享本曲"><i data-i="share"></i></button>
+            <button id="openList" aria-label="展开选曲列表" aria-controls="queue"><i data-i="list"></i>选曲</button>
+          </div>
+        </div>
+        <section class="intro" aria-label="歌曲简介">
+          <p id="introText"></p>
+          <button id="refsBtn" class="refLink" title="查看歌曲资料来源" aria-label="查看歌曲资料来源"><i data-i="info"></i></button>
+        </section>
+        <section class="story" aria-label="像素故事">
+          <div class="storyHead">
+            <i data-i="sparkle"></i><h2 id="hook"></h2>
+            <div class="dots" aria-hidden="true"></div>
+            <button class="copyBtn" id="copy" title="复制歌名、简介和文案" aria-label="复制歌名、简介和文案"><i data-i="copy"></i>复制文案</button>
+          </div>
+          <p id="storyText"></p>
+          <button class="medley" id="medley" hidden><i data-i="link"></i><span></span></button>
+        </section>
+      </div>
+    </div>
+    <div class="shade" id="shade" hidden></div>
+    <aside class="queue" id="queue" aria-label="播放列表">
+      <div class="queueTop">
+        <div class="queueHeading"><i data-i="list"></i><h2 id="listTitle">播放列表</h2><span id="count">30</span></div>
+        <button id="searchBtn" aria-label="搜索歌曲" title="搜索歌曲" aria-expanded="false" aria-controls="searchBox"><i data-i="search"></i></button>
+        <button id="closeList" aria-label="关闭选曲列表"><i data-i="close"></i></button>
+      </div>
+      <div id="searchBox" hidden><input type="search" id="search" placeholder="搜索歌名或版本" autocomplete="off" aria-label="搜索歌名或版本"></div>
+      <div class="tracks" id="tracks" role="list" aria-label="点播曲目"></div>
+      <div class="nothing" hidden><i data-i="tape"></i><p></p><button class="backAll">查看全部曲目</button></div>
+      <div class="queueBase" aria-hidden="true"></div>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <span><i data-i="star"></i>歌迷创作 · 非官方像素 MV</span>
+    <button id="about">关于放映室</button>
+  </footer>
+  <dialog id="popup" aria-labelledby="popupTitle">
+    <div class="popTop"><h2 id="popupTitle"></h2><button aria-label="关闭" id="closePop"><i data-i="close"></i></button></div>
+    <div id="popBody"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>开启 JavaScript 后即可选曲播放。</noscript>
+</body>
+</html>
